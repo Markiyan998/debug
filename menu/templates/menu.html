@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Меню{% endblock %}
+{% block content %}
+<h1>Меню</h1>
+{% for category in categories %}
+<h2>{{ category.name }}</h2>
+<div class="row">
+  {% for product in products %}
+    {% if product.category == category %}
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text">{{ product.description }}</p>
+          <p class="card-text"><strong>{{ product.price }} ₴</strong></p>
+
+          <a href="?add={{ product.id }}" class="btn btn-primary">Додати в кошик</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

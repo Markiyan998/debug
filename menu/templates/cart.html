@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Кошик{% endblock %}
+{% block content %}
+<h1>Ваш кошик</h1>
+{% if items %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Ціна</th>
+            <th>Кількість</th>
+            <th>Сума</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.product.price }} ₴</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.product.price|floatformat:2|add:""|floatformat:2 * item.quantity }} ₴</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h3>Загалом: {{ total }} ₴</h3>
+<a href="{% url 'checkout' %}" class="btn btn-success">Оформити замовлення</a>
+{% else %}
+<p>Кошик порожній.</p>
+<a href="{% url 'menu' %}" class="btn btn-primary">Повернутися в меню</a>
+{% endif %}
+{% endblock %}
